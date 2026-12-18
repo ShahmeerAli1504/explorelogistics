@@ -1,18 +1,15 @@
 /* Explore Logistics Inc — form delivery
    Every form on the site (driver application, load estimator, contact) sends here.
 
-   How it works: submissions are posted to FormSubmit (formsubmit.co), which emails them
-   straight to TO_EMAIL — no server or account needed.
-   ONE-TIME SETUP: the very first submission makes FormSubmit send an "Activate form"
-   email to dispatch@explorelogistics.com. Click the link in it once and every
-   submission after that is delivered automatically.
+   How it works: submissions are posted to our own endpoint (/api/submit, see api/submit.js),
+   which emails them to dispatch through Gmail SMTP.
 
-   If the service can't be reached, the visitor's email app opens with everything
-   filled in, so nothing is ever lost. */
+   If that fails, the visitor's email app opens with everything filled in,
+   so nothing is ever lost. */
 window.EX = window.EX || {};
 (() => {
   const TO_EMAIL = 'dispatch@explorelogistics.com';
-  const ENDPOINT = `https://formsubmit.co/ajax/${TO_EMAIL}`;
+  const ENDPOINT = '/api/submit';
 
   const asText = fields => Object.entries(fields)
     .filter(([k, v]) => !k.startsWith('_') && v !== '' && v != null)
@@ -24,19 +21,17 @@ window.EX = window.EX || {};
     location.href = `mailto:${TO_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
-  /* send({ ...fields }, { subject, replyTo }) → { ok, via: 'email' | 'mailto' } */
-  EX.send = async (fields, { subject, replyTo } = {}) => {
+  /* send({ ...fields }, { form: 'contact' | 'quote' | 'application', subject }) → { ok, via: 'email' | 'mailto' } */
+  EX.send = async (fields, { form, subject }) => {
     if (fields._honey) return { ok: true, via: 'email' };           // bot filled the hidden field
     const clean = Object.fromEntries(Object.entries(fields).filter(([, v]) => v !== '' && v != null && v !== '—'));
-    const payload = { ...clean, _subject: subject || 'New message — explorelogistics.com', _template: 'table', _captcha: 'false' };
-    if (replyTo) payload._replyto = replyTo;
-    delete payload._honey;
+    const payload = { form, subject, fields: clean };
     try {
-      const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), 15000);
+      const ctrl = new AbortController(); const timer = setTimeout(() => ctrl.abort(), 30000);
       const res = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload), signal: ctrl.signal });
       clearTimeout(timer);
       const data = await res.json().catch(() => ({}));
-      if (res.ok && String(data.success) === 'true') return { ok: true, via: 'email' };
+      if (res.ok && data.ok) return { ok: true, via: 'email' };
       throw new Error(data.message || 'Form service unavailable');
     } catch (err) {
       console.warn('[Explore forms] falling back to email app:', err.message);

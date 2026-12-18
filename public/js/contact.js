@@ -21,7 +21,7 @@
       'Topic': fd.get('topic'), 'Name': fd.get('name'), 'Company': fd.get('company'), 'Email': fd.get('email'), 'Phone': fd.get('phone'),
       'Pickup': fd.get('pickup'), 'Delivery': fd.get('delivery'), 'Message': fd.get('message'), _honey: fd.get('_honey')
     };
-    const res = await EX.send(fields, { subject: `${fd.get('topic').split(' —')[0]} inquiry from ${fd.get('name')} — explorelogistics.com`, replyTo: fd.get('email') });
+    const res = await EX.send(fields, { form: 'contact', subject: `${fd.get('topic').split(' —')[0]} inquiry from ${fd.get('name')} — explorelogistics.com` });
     [...form.children].forEach(c => { if (c.id !== 'contactDone') c.hidden = true; });
     EX.done($('#contactDone'), res.via === 'email' ? 'Message sent ✓' : 'Almost done — press send in your email app',
       res.via === 'email' ? `Thanks, ${fd.get('name').split(' ')[0]}. Dispatch will reply to ${fd.get('email')} within one business day.` : 'Your email app opened with your message filled in. Hit send and it goes straight to dispatch.');

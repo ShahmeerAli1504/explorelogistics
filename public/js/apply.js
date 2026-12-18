@@ -163,7 +163,7 @@
     for (let i = 1; i <= total; i++) if (!validate(i)) { go(i); return; }
     const btn = $('#appSubmit'); btn.disabled = true; btn.textContent = 'Sending…';
     const t = toText();
-    const res = await EX.send(t, { subject: `Driver application — ${t['Applicant']} (${t['Position applied for']})`, replyTo: t['Email'] });
+    const res = await EX.send(t, { form: 'application', subject: `Driver application — ${t['Applicant']} (${t['Position applied for']})` });
     panels.forEach(p => p.hidden = true);
     $('#appBar').style.width = '100%';
     EX.done($('#appDone'), res.via === 'email' ? 'Application received ✓' : 'Almost done — press send in your email app',

@@ -212,7 +212,7 @@
       'Reference': ref, 'Name': fd.get('name'), 'Company': fd.get('company'), 'Email': fd.get('email'), 'Phone': fd.get('phone'),
       'Load details': summary(), 'Notes': fd.get('notes'), _honey: fd.get('_honey')
     };
-    const res = await EX.send(fields, { subject: `Load quote request ${ref} — ${last.A ? last.A.city : el.from.value} → ${last.B ? last.B.city : el.to.value}`, replyTo: fd.get('email') });
+    const res = await EX.send(fields, { form: 'quote', subject: `Load quote request ${ref} — ${last.A ? last.A.city : el.from.value} → ${last.B ? last.B.city : el.to.value}` });
     [...qf.children].forEach(c => { if (c.id !== 'quoteDone') c.hidden = true; });
     EX.done($('#quoteDone'), res.via === 'email' ? 'Sent to dispatch ✓' : 'Almost done — press send in your email app',
       res.via === 'email' ? `Reference ${ref}. Dispatch will reply to ${fd.get('email')} with a confirmed rate, usually the same business day.` : `Your email app opened with load ${ref} filled in. Hit send and dispatch will reply with a confirmed rate.`);
