@@ -277,7 +277,7 @@ button{cursor:pointer;border:0;background:none}
 .row-3{grid-template-columns:repeat(3,1fr)}
 .row-4{grid-template-columns:repeat(4,1fr)}
 .row-1{grid-template-columns:1fr}
-.field{display:grid;gap:8px;min-width:0}
+.field{display:grid;grid-template-columns:minmax(0,1fr);align-content:end;gap:8px;min-width:0}
 .field>span,.label{font:600 11px/1.2 var(--display);letter-spacing:.2em;text-transform:uppercase;color:#b9c0ba}
 .field>span em{color:var(--green);font-style:normal}
 .input,.select,.textarea{width:100%;height:54px;padding:0 18px;border-radius:12px;border:1px solid var(--line-2);background:rgba(255,255,255,.03);color:#fff;transition:border-color .25s,background .25s;font-size:16px}
@@ -288,7 +288,7 @@ button{cursor:pointer;border:0;background:none}
 .input:hover,.select:hover,.textarea:hover{border-color:rgba(255,255,255,.25)}
 .input:focus,.select:focus,.textarea:focus{outline:0;border-color:var(--green);background:rgba(95,179,87,.05)}
 .input.is-bad,.select.is-bad,.textarea.is-bad{border-color:#e5604f}
-input[type="date"].input{color-scheme:dark}
+input[type="date"].input,input[type="month"].input{color-scheme:dark}
 .hint{font-size:13px;color:var(--muted-2)}
 .choice{display:flex;flex-wrap:wrap;gap:10px}
 .choice label{position:relative;cursor:pointer}
@@ -297,7 +297,7 @@ input[type="date"].input{color-scheme:dark}
 .choice input:checked+span{background:var(--green);border-color:var(--green);color:#061006}
 .choice input:focus-visible+span{outline:2px solid var(--green);outline-offset:3px}
 .check{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:15px;color:#cdd3ce}
-.check input{width:20px;height:20px;accent-color:var(--green);flex:none;margin-top:2px}
+.check input{color-scheme:dark;width:20px;height:20px;accent-color:var(--green);flex:none;margin-top:2px}
 .yn{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;flex-wrap:wrap}
 .yn p{flex:1 1 300px;font-size:15px;color:#cdd3ce}
 .hp{position:absolute;left:-9999px}
@@ -356,7 +356,7 @@ a.cbox:hover{border-color:var(--green)}
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 
 /* ---------- application wizard ---------- */
-.app{display:grid;grid-template-columns:280px 1fr;gap:28px;align-items:start}
+.app{display:grid;grid-template-columns:280px 1fr;gap:28px;align-items:start;scroll-margin-top:calc(var(--navh) + 20px)}
 .app__nav{position:sticky;top:calc(var(--navh) + 20px);display:grid;gap:4px;padding:18px;border:1px solid var(--line);border-radius:var(--r);background:var(--ink-2)}
 .app__nav button{display:flex;align-items:center;gap:14px;padding:12px 12px;border-radius:12px;text-align:left;font:500 14px/1.2 var(--display);letter-spacing:.04em;color:var(--muted);transition:background .25s,color .25s}
 .app__nav button i{width:28px;height:28px;flex:none;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;font:600 12px var(--display);font-style:normal}
@@ -374,7 +374,10 @@ a.cbox:hover{border-color:var(--green)}
 .step-head .h3{font-size:clamp(24px,2.6vw,32px);text-transform:uppercase}
 .step-head p{color:var(--muted);font-size:14px;max-width:520px;margin-top:8px}
 .step-count{font:600 11px var(--display);letter-spacing:.22em;color:var(--green);text-transform:uppercase}
-.rep{display:grid;gap:14px}
+.rep{display:grid;gap:14px;container-type:inline-size}
+/* date / month pickers need ~210px, so narrow columns fold to two */
+@container (min-width:560px){.rep .row-4{grid-template-columns:repeat(2,1fr)}}
+@container (min-width:560px) and (max-width:690px){.rep .row-3{grid-template-columns:repeat(2,1fr)}}
 .rep-item{border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:16px;background:rgba(255,255,255,.015)}
 .rep-item__head{display:flex;justify-content:space-between;align-items:center}
 .rep-item__head b{font:500 14px var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--green)}
@@ -383,7 +386,7 @@ a.cbox:hover{border-color:var(--green)}
 .add{display:flex;align-items:center;justify-content:center;gap:10px;height:52px;border:1px dashed var(--line-2);border-radius:14px;font:600 12px var(--display);letter-spacing:.18em;text-transform:uppercase;color:var(--green);transition:border-color .25s,background .25s}
 .add:hover{border-color:var(--green);background:var(--green-soft)}
 .step-foot{display:flex;justify-content:space-between;gap:12px;padding-top:18px;border-top:1px solid var(--line);flex-wrap:wrap}
-.legal{padding:22px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line);font-size:14px;color:#b9c0ba;max-height:300px;overflow:auto;line-height:1.7}
+.legal{color-scheme:dark;padding:22px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid var(--line);font-size:14px;color:#b9c0ba;max-height:300px;overflow:auto;line-height:1.7}
 .legal ul{margin:10px 0 10px 20px}
 .legal p+p{margin-top:10px}
 .secure{display:flex;gap:14px;padding:16px 18px;border-radius:14px;background:var(--green-soft);border:1px solid rgba(95,179,87,.3);font-size:14px;color:#dfe8df}
@@ -483,6 +486,7 @@ a.cbox:hover{border-color:var(--green)}
   .hero .tag{font-size:10px;letter-spacing:.14em}
 }
 
+@media (max-width:360px){.rep-item{padding:14px}.rep .input{padding:0 12px}}
 @media (max-width:760px),(max-height:760px){.scroll-cue{display:none}}
 .svc__art .truck-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .svc__art .badge{z-index:2}
