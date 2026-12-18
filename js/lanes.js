@@ -62,7 +62,7 @@
       document.querySelectorAll('[data-hot]').forEach(b => b.addEventListener('click', () => {
         document.querySelectorAll('[data-hot]').forEach(x => x.classList.toggle('is-on', x === b));
         setHot(b.dataset.hot);
-        if (btn) btn.href = `estimator.html?f=${encodeURIComponent('Reno, NV')}&t=${encodeURIComponent(b.dataset.hot)}`;
+        if (btn) btn.href = `/estimator?f=${encodeURIComponent('Reno, NV')}&t=${encodeURIComponent(b.dataset.hot)}`;
       }));
     }
   });
