@@ -484,3 +484,5 @@ a.cbox:hover{border-color:var(--green)}
 }
 
 @media (max-width:760px),(max-height:760px){.scroll-cue{display:none}}
+.svc__art .truck-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.svc__art .badge{z-index:2}
